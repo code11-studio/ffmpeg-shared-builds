@@ -15,3 +15,6 @@ FF_CONFIGURE+=",amix,adelay,volume,trim,atrim,crop,apad,anullsrc,aevalsrc"
 FF_CONFIGURE+=",settb,tpad,loop"
 # drawtext: freetype, fontconfig and harfbuzz are already built for libass, so it adds no library.
 FF_CONFIGURE+=",drawtext"
+# pcm_s16le: chunked exports carry their sound as PCM in the MKV intermediates. AAC there adds its 1024-sample priming
+# at every chunk join (about 21 ms late per chunk with the concat demuxer); PCM has none, and AAC is encoded once at the join.
+FF_CONFIGURE+=" --enable-encoder=pcm_s16le"
